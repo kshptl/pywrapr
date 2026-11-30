@@ -84,6 +84,15 @@ def test_create_r_func_mapping(mock_module):
     assert 'func_out <- my$python$module$func(mapping)' in r_func
 
 
+def test_create_r_func_dict(mock_module):
+    def func(labels: dict[str, str], values: dict[int, float] | None = None):
+        pass
+
+    r_func = create_r_func(func, mock_module, skip=[], full_trace=False)
+    assert 'labels <- convert_input(labels, "Mapping")' in r_func
+    assert 'values <- convert_input(values, "Mapping[int]")' in r_func
+
+
 def test_create_r_func_pandas(mock_module):
     def func(series: pd.Series, df: pd.DataFrame):
         pass

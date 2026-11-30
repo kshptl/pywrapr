@@ -168,9 +168,9 @@ def _get_conversion_str(key, args, origin, skip):
         return f'{key} <- convert_input({key}, "pd.Series")'
     elif is_pandas_dataframe(args):
         return f'{key} <- convert_input({key}, "pd.DataFrame")'
-    elif origin is Mapping:
+    elif origin in (dict, Mapping):
         args = get_args(args)
-        if args[0] is int:
+        if args and args[0] is int:
             return f'{key} <- convert_input({key}, "Mapping[int]")'
         else:
             return f'{key} <- convert_input({key}, "Mapping")'
